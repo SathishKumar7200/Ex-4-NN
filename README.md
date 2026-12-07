@@ -1,8 +1,8 @@
 
-<H3>ENTER YOUR NAME: Sathish kumar .M</H3>
-<H3>ENTER YOUR REGISTER NO.212224230256</H3>
+<H3>NAME :Sathish kumar M</H3>
+<H3>REGISTER NO. 212224230256</H3>
 <H3>EX. NO.4</H3>
-<H3>DATE:27/11/2026</H3>
+<H3>DATE:07/12/26</H3>
 <H1 ALIGN =CENTER>Implementation of MLP with Backpropagation for Multiclassification</H1>
 <H3>Aim:</H3>
 To implement a Multilayer Perceptron for Multi classification
@@ -38,6 +38,7 @@ MLP has the following features:
 ![image](https://user-images.githubusercontent.com/112920679/198814300-0e5fccdf-d3ea-4fa0-b053-98ca3a7b0800.png)
 
 Ø  Contains one or more hidden layers with hidden neurons
+
 Ø  Network exhibits high degree of connectivity determined by the synapses of the network
 
 3 Signals involved in MLP are:
@@ -49,6 +50,7 @@ MLP has the following features:
 *propagates forward neuron by neuron thro network and emerges at an output signal
 
 *F(x,w) at each neuron as it passes
+
 Error Signal
 
    *Originates at an output neuron
@@ -64,6 +66,7 @@ The computation of the function signal appearing at the output of a neuron which
 The computation of an estimate of the gradient vector is needed for the backward pass through the network
 
 TWO PASSES OF COMPUTATION:
+
 In the forward pass:
 
 •       Synaptic weights remain unaltered
@@ -91,6 +94,7 @@ In the backward pass,
 •        it changes the synaptic weight by delta rule
 
 ![image](https://user-images.githubusercontent.com/112920679/198814362-05a251fd-fceb-43cd-867b-75e6339d870a.png)
+
 <H3>Algorithm:</H3>
 
 1. Import the necessary libraries of python.
@@ -111,79 +115,47 @@ Normalize our dataset.
 8. Finally, call the functions confusion_matrix(), and the classification_report() in order to evaluate the performance of our classifier.
 
 <H3>Program:</H3> 
-Insert your code here
-seeddata = pd.read_csv(
-    'seeds_dataset.txt',
-    sep=r'\s+',
-    names=names
-)
 
-# Display dataset
-print("Dataset:")
-print(seeddata.head())
+```python
 
-print("\nDataset Shape:")
-print(seeddata.shape)
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import classification_report, confusion_matrix
 
-# Separate input and output
-X = seeddata.iloc[:, 0:7]
-y = seeddata.iloc[:, 7]
 
-print("\nInput Data:")
-print(X.head())
+data = pd.read_csv("/Iris_data.csv")
 
-print("\nOutput Data:")
-print(y.head())
 
-print("\nUnique Classes:")
-print(y.unique())
+data = data.dropna()
+print(data.head())
 
-# Split dataset
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.20, random_state=42
-)
 
-# Standardize the data
-scaler = StandardScaler()
+a = data.iloc[:, 0:4]
+b = data.iloc[:, 4]
 
-scaler.fit(X_train)
+training_a, testing_a, training_b, testing_b = train_test_split(a, b, test_size=0.25, random_state=42)
 
-X_train = scaler.transform(X_train)
-X_test = scaler.transform(X_test)
 
-# Create MLP Classifier
-mlp = MLPClassifier(
-    hidden_layer_sizes=(10, 10, 10),
-    max_iter=1000,
-    random_state=42
-)
+myscaler = StandardScaler()
+training_a = myscaler.fit_transform(training_a)
+testing_a = myscaler.transform(testing_a)
 
-# Train the model
-mlp.fit(X_train, y_train)
 
-# Predict
-predictions = mlp.predict(X_test)
+m1 = MLPClassifier(hidden_layer_sizes=(12, 13, 14), activation='relu', solver='adam', max_iter=2500, random_state=42)
+m1.fit(training_a, training_b)
 
-print("\nPredictions:")
-print(predictions)
 
-# Confusion Matrix
-print("\nConfusion Matrix:")
-print(confusion_matrix(y_test, predictions))
-
-# Classification Report
-print("\nClassification Report:")
-print(classification_report(y_test, predictions))
-
+predicted_values = m1.predict(testing_a)
+print(confusion_matrix(testing_b, predicted_values))
+print(classification_report(testing_b, predicted_values))
 ```
 
 <H3>Output:</H3>
 
-Show your results here
-<img width="907" height="372" alt="image" src="https://github.com/user-attachments/assets/bfb46c31-7d97-4e94-8fa0-216a90c2f46e" />
-<img width="1080" height="831" alt="image" src="https://github.com/user-attachments/assets/ec441e6d-0391-4d10-8b35-3d39ddc781f8" />
+<img width="790" height="372" alt="image" src="https://github.com/user-attachments/assets/3a5399ba-9bb6-490a-b2a9-956f2be4820e" />
 
 
 <H3>Result:</H3>
 Thus, MLP is implemented for multi-classification using python.
-
